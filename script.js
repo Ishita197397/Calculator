@@ -14,13 +14,19 @@ function divide(a, b) {
   return a / b;
 }
 
+function percentage(a, b) {
+  return (a / 100) * b;
+}
+
 function operate(op, a, b) {
   if (op === "+") return add(a, b);
   else if (op === "-") return subtract(a, b);
   else if (op === "*") return multiply(a, b);
   else if (op === "/") {
-    if(b===0) return 'ERROR';
-     else return divide(a, b);
+    if (b === 0) return "ERROR";
+    else return divide(a, b);
+  } else if (op === "%") {
+    return percentage(a, b);
   }
 }
 operate("+", 4, 4);
@@ -41,7 +47,7 @@ let opr = "";
 let firstStored = false;
 let displayElement = document.querySelector(".display");
 // let output;
-let resultDisplayed=false;
+let resultDisplayed = false;
 
 for (let i = 0; i < n; i++) {
   let row = document.createElement("div");
@@ -99,37 +105,43 @@ for (let i = 0; i < n; i++) {
           b = "";
           opr = "";
           firstStored = false;
-          resultDisplayed=true;
-
-          
-        
+          resultDisplayed = true;
         }
         return;
       }
 
-     if (firstStored) {
-  if (resultDisplayed) {
-    b = col.textContent;
-    resultDisplayed = false;
-  } else {
-    b += col.textContent;
-  }
-  displayElement.textContent = b;
-} else {
-  if (resultDisplayed) {
-    a = col.textContent;
-    resultDisplayed = false;
-  } else {
-    a += col.textContent;
-  }
-  displayElement.textContent = a;
-}
-4
+      if (col.textContent === "%") {
+        if (a != "" && b != "") {
+          a = operate(opr, Number(a), Number(b)).toString();
+          displayElement.textContent = a;
+          b = "";
+        }
 
+        opr = col.textContent;
+        firstStored = true;
 
+        col.style.backgroundColor = "purple";
+        return;
+      }
 
-
-
+      if (firstStored) {
+        if (resultDisplayed) {
+          b = col.textContent;
+          resultDisplayed = false;
+        } else {
+          b += col.textContent;
+        }
+        displayElement.textContent = b;
+      } else {
+        if (resultDisplayed) {
+          a = col.textContent;
+          resultDisplayed = false;
+        } else {
+          a += col.textContent;
+        }
+        displayElement.textContent = a;
+      }
+      4;
     });
   }
 }
